@@ -1,5 +1,6 @@
 import { example } from "./example.mjs";
 import { solve } from "./planner.mjs";
+import { createPlacementWalk } from "./walk.mjs";
 
 const lab = document.querySelector("#lab");
 lab.innerHTML = `
@@ -70,6 +71,13 @@ function hosts(rows, needs) {
 
 let yaml = "";
 let request = "";
+const explain = createPlacementWalk(({a,b,pin,feature}) => {
+  el("a").value = a;
+  el("b").value = b;
+  el("pin").value = pin;
+  el("feature").checked = feature;
+  render();
+});
 function render() {
   const config = {a: el("a").valueAsNumber,b: el("b").valueAsNumber,
     pin: el("pin").value, feature: el("feature").checked};
@@ -94,6 +102,7 @@ function render() {
   yaml = p.descriptor ? JSON.stringify(p.descriptor,null,2)+"\n" : "";
   el("json").textContent = yaml || "無完整部署表，已停用下載。";
   el("download").disabled = !yaml;
+  explain(config,input,p);
 }
 lab.addEventListener("input",render);
 function preset(pin) {

@@ -1,5 +1,11 @@
 # Dora Placement Planner
 
+### Guided replay
+
+The first scenario tries both jobs on A, exceeds its memory limit, then places the encoder on B. Pinning the encoder to A can make that same problem infeasible. Every final allocation comes from the existing solver.
+
+Choose a scenario above the animation. Pause, jump to a numbered step, or replay the sequence. Detailed controls remain below. With reduced motion enabled, the lesson opens on its result and plays only on request.
+
 [Open the combined Compute Lab](https://jonathanttt.github.io/compute-lab-integration/)
 
 The browser can also export **input.json** for any scenario, including infeasible ones. This is a local download of the simulation settings. Copy it into the project and run `node demo.mjs --input input.json --out new-pinned.yml`. With the default settings, the output matches the browser's `pinned.yml` and can be checked with `dora validate --offline new-pinned.yml`. For a negative test, choose **試試無解情境** before downloading. The planner should exit nonzero with `INFEASIBLE` and leave the output file absent. Dora validates the emitted descriptor, while the planner checks the GPU budgets.
