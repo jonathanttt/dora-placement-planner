@@ -32,6 +32,11 @@ lab.innerHTML = `
     </section>
     <section id="dp-output" class="stack panel">
       <div class="row"><h3>Dora dataflow</h3><button class="primary" id="dp-download">下載 pinned.yml</button></div>
+      <div class="row">
+        <button id="dp-input" type="button">下載實驗條件 input.json</button>
+        <a href="https://jonathanttt.github.io/compute-lab-integration/">八項實驗整合版 ↗</a>
+      </div>
+      <small>無解時也能匯出輸入條件。在專案目錄執行 <code style="overflow-wrap:anywhere">node demo.mjs --input input.json --out new-pinned.yml</code> 重現結果。無解就不輸出部署檔。</small>
       <div class="muted">以 JSON 格式輸出 YAML 相容檔。兩個 dynamic 節點需自行接上外部程序。</div>
       <details open><summary>查看 deploy.machine</summary><pre id="dp-json"></pre></details>
     </section>
@@ -64,10 +69,12 @@ function hosts(rows, needs) {
 }
 
 let yaml = "";
+let request = "";
 function render() {
   const config = {a: el("a").valueAsNumber,b: el("b").valueAsNumber,
     pin: el("pin").value, feature: el("feature").checked};
   const input = example(config);
+  request = JSON.stringify(input,null,2)+"\n";
   const p = solve(input);
   for (const id of ["a","b"]) el(id+"-val").textContent = config[id]+" GiB";
   el("status").textContent = p.assignment ? "可部署" : "沒有可行配置";
@@ -98,12 +105,14 @@ function preset(pin) {
 }
 el("break").onclick = () => preset("worker-a");
 el("reset").onclick = () => preset("");
-el("download").onclick = () => {
-  if (!yaml) return;
+function download(text, filename, type) {
+  if (!text) return;
   const link = document.createElement("a");
-  link.href = URL.createObjectURL(new Blob([yaml],{type:"application/yaml"}));
-  link.download = "pinned.yml";
+  link.href = URL.createObjectURL(new Blob([text], {type}));
+  link.download = filename;
   link.click();
   setTimeout(()=>URL.revokeObjectURL(link.href),1000);
-};
+}
+el("download").onclick = () => download(yaml, "pinned.yml", "application/yaml");
+el("input").onclick = () => download(request, "input.json", "application/json");
 render();

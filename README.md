@@ -1,5 +1,9 @@
 # Dora Placement Planner
 
+[Open the combined Compute Lab](https://jonathanttt.github.io/compute-lab-integration/)
+
+The browser can also export **input.json** for any scenario, including infeasible ones. This is a local download of the simulation settings. Copy it into the project and run `node demo.mjs --input input.json --out new-pinned.yml`. With the default settings, the output matches the browser's `pinned.yml` and can be checked with `dora validate --offline new-pinned.yml`. For a negative test, choose **試試無解情境** before downloading. The planner should exit nonzero with `INFEASIBLE` and leave the output file absent. Dora validates the emitted descriptor, while the planner checks the GPU budgets.
+
 **[Open the interactive demo ↗](https://jonathanttt.github.io/dora-placement-planner/)** · Pick memory limits, pin the encoder, and download a resolved dataflow.
 
 An external placement pass for small Dora graphs. It writes explicit `deploy.machine` values into a copy of the dataflow. It does not modify Dora, start workers or allocate GPU memory. Node.js 22 with no dependencies.
