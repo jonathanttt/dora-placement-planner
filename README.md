@@ -1,5 +1,9 @@
 # Dora Placement Planner
 
+**Compute Lab 07 / 09** · [Open demo](https://jonathanttt.github.io/dora-placement-planner/) · [All labs](https://github.com/jonathanttt/compute-lab-integration#lab-directory) · [← 06 Migration](https://github.com/jonathanttt/adaptive-workload-migration) · [08 Mesh-LLM →](https://github.com/jonathanttt/mesh-llm-bridge)
+
+Where can the operators run without exceeding capacity?
+
 ### Guided replay
 
 The first scenario tries both jobs on A, exceeds its memory limit, then places the encoder on B. Pinning the encoder to A can make that same problem infeasible. Every final allocation comes from the existing solver.
