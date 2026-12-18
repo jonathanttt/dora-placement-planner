@@ -6,12 +6,12 @@ const lab = document.querySelector("#lab");
 lab.innerHTML = `
 <style>
 .dp-hosts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.dp-host{padding:14px;background:var(--soft);border-radius:12px;min-width:0}
+.dp-host{padding:14px;background:var(--soft);border-radius:8px;min-width:0}
 .dp-host small{display:block;margin-top:6px}
-.dp-meter{display:flex;height:16px;background:#dbe5e8;position:relative;border-radius:4px;margin:12px 0}
+.dp-meter{display:flex;height:16px;background:#2a3a4b;position:relative;border-radius:4px;margin:12px 0}
 .dp-meter span{display:block}
 .dp-meter i{position:absolute;height:26px;top:-5px;border-right:2px solid var(--ink)}
-#dp-json{font:13px/1.5 ui-monospace,monospace;overflow:auto;background:var(--soft);padding:14px;border-radius:9px;max-height:300px}
+#dp-json{font:13px/1.5 var(--mono);overflow:auto;background:#0b121a;padding:14px;border-radius:9px;max-height:300px}
 #dp-status{font-size:26px;font-weight:700}
 .dp-cap{color:var(--orange)}
 #dp-output{min-width:0;grid-template-columns:minmax(0,1fr)}
@@ -23,7 +23,7 @@ lab.innerHTML = `
   <div class="stack">
     <section class="panel stack">
       <div class="row"><div><div class="eyebrow">DORA　/　GPU 部署</div><h2 id="dp-status" aria-live="polite"></h2></div>
-        <div class="muted"><b style="color:var(--blue)">■</b> encoder 6 GiB　<b style="color:var(--accent)">■</b> decoder 8 GiB</div></div>
+        <div class="muted"><b style="color:var(--blue)">■</b> encoder 6 GiB　<b style="color:var(--green)">■</b> decoder 8 GiB</div></div>
       <p class="muted">encoder 先執行，輸出 embedding 給需要 FP16 的 decoder。兩個程序都會常駐 GPU。直線是可用上限，每條色帶全長代表 16 GiB。</p>
       <div class="row"><h3>逐一選第一台符合的機器</h3><small>假設順序 A → B</small></div>
       <div class="dp-hosts" id="dp-first"></div>
@@ -64,7 +64,7 @@ function hosts(rows, needs) {
     <div class="dp-host"><div class="row"><strong>${id}</strong>
     <span class="${used > capacity ? "dp-cap" : ""}">${used} / ${capacity} GiB</span></div>
     <div class="dp-meter" aria-hidden="true">
-    ${nodes.map(n=>`<span style="width:${needs[n] / 16 * 100}%;background:var(--${n==="encoder"?"blue":"accent"})"></span>`).join("")}
+    ${nodes.map(n=>`<span style="width:${needs[n] / 16 * 100}%;background:var(--${n==="encoder"?"blue":"green"})"></span>`).join("")}
     <i style="left:calc(${capacity / 16 * 100}% - 1px)"></i></div>
     <small>${nodes.join(" + ") || "待命"} · ${used > capacity ? "超出 " + (used - capacity) : "剩餘 " + (capacity - used)} GiB</small></div>`).join("");
 }
@@ -86,7 +86,7 @@ function render() {
   const p = solve(input);
   for (const id of ["a","b"]) el(id+"-val").textContent = config[id]+" GiB";
   el("status").textContent = p.assignment ? "可部署" : "沒有可行配置";
-  el("status").style.color = p.assignment ? "var(--accent)" : "var(--orange)";
+  el("status").style.color = p.assignment ? "var(--green)" : "var(--orange)";
   el("steps").textContent = "檢查 " + p.attempts + " 次 · 回溯 " + p.backtracks + " 次";
   el("first").innerHTML = hosts(p.baseline,input.needs);
   el("next").innerHTML = p.assignment ? hosts(p.assignment,input.needs) : "";
